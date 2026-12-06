@@ -1,8 +1,4 @@
-Toolshop E2E Test Automation
-
-E2E tests
-
-End-to-end UI test suite for Toolshop, a public demo e-commerce application, built with Python, Playwright and pytest using the Page Object Model.
+End-to-end UI test suite for Toolshop, a public demo e-commerce application, built with Python, Playwright and pytest using the Page Object Model. Part of it has been human built from scratch and part of it has been built by LLM and human reviewed.
 
 This repository contains only the test automation. The application under test is a third-party site.
 
