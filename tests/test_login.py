@@ -1,14 +1,17 @@
 from pages.login_page import LoginPage
 from playwright.sync_api import expect
 
-from conftest import unique_email
+import re
+
+from conftest import page, unique_email
 
 def test_login_with_valid_credentials(page, new_user):
     login_page = LoginPage(page)
     login_page.open_login()
     login_page.fill_credentials(email=new_user["email"], password=new_user["password"])
     login_page.login_button.click()
-    expect(page.get_by_text("My account", exact=True)).to_be_visible()
+    expect(page).to_have_url(re.compile(r"/account$"))
+    expect(page.get_by_role("heading", name="My account")).to_be_visible()
 
 def test_login_with_wrong_password(page, new_user):
     login_page = LoginPage(page)
