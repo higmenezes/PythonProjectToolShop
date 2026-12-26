@@ -12,6 +12,7 @@ from pages.pagina_cadastro import PaginaCadastro
 from pages.pagina_login import PaginaLogin
 
 SENHA_PADRAO = "1HgJx2d45#"
+VALID_POSTAL_CODE = "20040-020"
 
 
 def gerar_email_unico(prefixo="higtest"):
@@ -69,7 +70,7 @@ def novo_usuario(page):
     paginacadastro = PaginaCadastro(page)
     paginacadastro.acessar_cadastro()
     paginacadastro.preencher_cadastro(primeiro_nome='Hig', ultimo_nome='Teste', data_nascimento='2000-06-25',
-                                      pais='Brazil', cep='1234567', numero_casa='124', rua='Avenida Atlântica',
+                                      pais='Brazil', cep=VALID_POSTAL_CODE, numero_casa='124', rua='Avenida Atlântica',
                                       cidade='Rio de Janeiro',
                                       estado='RJ', telefone='21567846845', email=email, senha=SENHA_PADRAO)
     paginacadastro.botao_cadastrar.click()
