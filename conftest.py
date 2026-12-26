@@ -23,14 +23,6 @@ HEADLESS = os.getenv("HEADLESS", "false").lower() == "true"
 SCREENSHOTS_DIR = Path("relatorio/screenshots")
 
 
-@pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_makereport(item, call):
-    # Store each phase's report on the item so the `page` fixture can tell whether the test failed.
-    outcome = yield
-    report = outcome.get_result()
-    setattr(item, f"outcome_{report.when}", report)
-
-
 @pytest.fixture(scope="session")
 def chromium_browser(request):
     with sync_playwright() as playwright:
@@ -90,6 +82,7 @@ def logged_in_user(page, new_user):
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
+    # Store each phase's report on the item so the `page` fixture can tell whether the test failed.
     outcome = yield
     report = outcome.get_result()
     setattr(item, f"outcome_{report.when}", report)
