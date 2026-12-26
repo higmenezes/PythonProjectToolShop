@@ -1,57 +1,57 @@
-from pages.cart_page import PaginaCarrinho
+from pages.cart_page import CartPage
 
-class PaginaCheckout(PaginaCarrinho):
+class CheckoutPage(CartPage):
     def __init__(self, page):
         super().__init__(page)
         self.page = page
-        self.botao_prosseguir_checkout = page.locator("[data-test=\"proceed-1\"]")
-        self.botao_confirmar_login_checkout = page.locator("[data-test=\"proceed-2\"]")
-        self.botao_prosseguir_endereco = page.locator("[data-test=\"proceed-3\"]")
-        self.input_email_checkout = page.locator("[data-test=\"email\"]")
-        self.input_senha_checkout = page.locator("[data-test=\"password\"]")
-        self.botao_login_checkout = page.locator("[data-test=\"login-submit\"]")
-        self.link_cadastro_checkout = page.locator("[data-test=\"register-link\"]")
-        self.select_pais_endereco = page.locator("[data-test=\"country\"]")
-        self.input_cep_endereco = page.locator("[data-test=\"postal_code\"]")
-        self.input_numero_endereco = page.locator("[data-test=\"house_number\"]")
-        self.input_rua_endereco = page.locator("[data-test=\"street\"]")
-        self.input_cidade_endereco = page.locator("[data-test=\"city\"]")
-        self.input_estado_endereco = page.locator("[data-test=\"state\"]")
-        self.select_forma_pagamento = page.locator("[data-test=\"payment-method\"]")
-        self.botao_finalizar_pagamento = page.locator("[data-test=\"finish\"]")
-        self.texto_pagamento_sucesso = page.locator("[data-test=\"payment-success-message\"]")
+        self.proceed_to_checkout_button = page.locator("[data-test=\"proceed-1\"]")
+        self.confirm_login_button = page.locator("[data-test=\"proceed-2\"]")
+        self.proceed_to_payment_button = page.locator("[data-test=\"proceed-3\"]")
+        self.checkout_email_input = page.locator("[data-test=\"email\"]")
+        self.checkout_password_input = page.locator("[data-test=\"password\"]")
+        self.checkout_login_button = page.locator("[data-test=\"login-submit\"]")
+        self.register_link = page.locator("[data-test=\"register-link\"]")
+        self.billing_country_select = page.locator("[data-test=\"country\"]")
+        self.billing_postal_code_input = page.locator("[data-test=\"postal_code\"]")
+        self.billing_house_number_input = page.locator("[data-test=\"house_number\"]")
+        self.billing_street_input = page.locator("[data-test=\"street\"]")
+        self.billing_city_input = page.locator("[data-test=\"city\"]")
+        self.billing_state_input = page.locator("[data-test=\"state\"]")
+        self.payment_method_select = page.locator("[data-test=\"payment-method\"]")
+        self.finish_button = page.locator("[data-test=\"finish\"]")
+        self.payment_success_message = page.locator("[data-test=\"payment-success-message\"]")
 
-    def prosseguir_para_checkout(self):
-        self.botao_prosseguir_checkout.click()
+    def proceed_to_checkout(self):
+        self.proceed_to_checkout_button.click()
         self.page.wait_for_timeout(1000)
 
-    def confirmar_login_no_checkout(self):
-        self.botao_confirmar_login_checkout.click()
+    def confirm_login(self):
+        self.confirm_login_button.click()
         self.page.wait_for_timeout(1000)
 
-    def preencher_endereco_entrega(self, pais, cep, numero_casa, rua, cidade, estado):
-        if pais:
-            self.select_pais_endereco.select_option(label=pais)
-        if cep:
-            self.input_cep_endereco.fill(cep)
-        if numero_casa:
-            self.input_numero_endereco.fill(numero_casa)
-        if rua:
-            self.input_rua_endereco.fill(rua)
-        if cidade:
-            self.input_cidade_endereco.fill(cidade)
-        if estado:
-            self.input_estado_endereco.fill(estado)
+    def fill_billing_address(self, country, postal_code, house_number, street, city, state):
+        if country:
+            self.billing_country_select.select_option(label=country)
+        if postal_code:
+            self.billing_postal_code_input.fill(postal_code)
+        if house_number:
+            self.billing_house_number_input.fill(house_number)
+        if street:
+            self.billing_street_input.fill(street)
+        if city:
+            self.billing_city_input.fill(city)
+        if state:
+            self.billing_state_input.fill(state)
         self.page.wait_for_timeout(500)
 
-    def prosseguir_para_pagamento(self):
-        self.botao_prosseguir_endereco.click()
+    def proceed_to_payment(self):
+        self.proceed_to_payment_button.click()
         self.page.wait_for_timeout(1000)
 
-    def selecionar_forma_pagamento(self, forma):
-        self.select_forma_pagamento.select_option(label=forma)
+    def select_payment_method(self, method):
+        self.payment_method_select.select_option(label=method)
         self.page.wait_for_timeout(500)
 
-    def finalizar_pedido(self):
-        self.botao_finalizar_pagamento.click()
+    def finish_order(self):
+        self.finish_button.click()
         self.page.wait_for_timeout(1500)

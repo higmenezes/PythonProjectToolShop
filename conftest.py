@@ -8,31 +8,31 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import pytest
 
-from pages.sign_up_page import PaginaCadastro
-from pages.login_page import PaginaLogin
+from pages.sign_up_page import SignUpPage
+from pages.login_page import LoginPage
 
-SENHA_PADRAO = "1HgJx2d45#"
+DEFAULT_PASSWORD = "1HgJx2d45#"
 VALID_POSTAL_CODE = "20040-020"
 
 
-def gerar_email_unico(prefixo="higtest"):
-    return f"{prefixo}{int(time.time() * 1000)}@test.com"
+def unique_email(prefix="higtest"):
+    return f"{prefix}{int(time.time() * 1000)}@test.com"
 
 
 HEADLESS = os.getenv("HEADLESS", "false").lower() == "true"
-PASTA_SCREENSHOTS = Path("relatorio/screenshots")
+SCREENSHOTS_DIR = Path("relatorio/screenshots")
 
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
-    # Guarda o resultado de cada fase no item, para o fixture `page` saber se o teste falhou.
-    resultado = yield
-    relatorio = resultado.get_result()
-    setattr(item, f"resultado_{relatorio.when}", relatorio)
+    # Store each phase's report on the item so the `page` fixture can tell whether the test failed.
+    outcome = yield
+    report = outcome.get_result()
+    setattr(item, f"outcome_{report.when}", report)
 
 
 @pytest.fixture(scope="session")
-def navegador(request):
+def chromium_browser(request):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
             headless=HEADLESS,
@@ -42,64 +42,64 @@ def navegador(request):
         browser.close()
 
 @pytest.fixture
-def page(navegador, request):
-    opcoes = {"base_url": "https://practicesoftwaretesting.com/"}
+def page(chromium_browser, request):
+    options = {"base_url": "https://practicesoftwaretesting.com/"}
     if HEADLESS:
-        # O user agent padrão do modo headless contém "HeadlessChrome", o que faz o
-        # Cloudflare do site bloquear/desafiar o navegador (principalmente a partir do CI).
-        opcoes["user_agent"] = (
+        # The default headless user agent contains "HeadlessChrome", which makes the site's
+        # Cloudflare block or challenge the browser (mostly when running from CI).
+        options["user_agent"] = (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-            f"(KHTML, like Gecko) Chrome/{navegador.version} Safari/537.36"
+            f"(KHTML, like Gecko) Chrome/{chromium_browser.version} Safari/537.36"
         )
-        opcoes["viewport"] = {"width": 1920, "height": 1080}
-    contexto = navegador.new_context(**opcoes)
-    pagina = contexto.new_page()
-    yield pagina
-    resultado = getattr(request.node, "resultado_call", None)
-    if resultado is not None and resultado.failed:
-        PASTA_SCREENSHOTS.mkdir(parents=True, exist_ok=True)
-        pagina.screenshot(path=PASTA_SCREENSHOTS / f"{request.node.name}.png", full_page=True)
-        print(f"URL: {pagina.url} | Título: {pagina.title()}")
-    contexto.close()
+        options["viewport"] = {"width": 1920, "height": 1080}
+    context = chromium_browser.new_context(**options)
+    new_page = context.new_page()
+    yield new_page
+    outcome = getattr(request.node, "outcome_call", None)
+    if outcome is not None and outcome.failed:
+        SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+        new_page.screenshot(path=SCREENSHOTS_DIR / f"{request.node.name}.png", full_page=True)
+        print(f"URL: {new_page.url} | Title: {new_page.title()}")
+    context.close()
 
 
 @pytest.fixture
-def novo_usuario(page):
-    """Cadastra um usuário com email único e retorna suas credenciais, sem fazer login."""
-    email = gerar_email_unico()
-    paginacadastro = PaginaCadastro(page)
-    paginacadastro.acessar_cadastro()
-    paginacadastro.preencher_cadastro(primeiro_nome='Hig', ultimo_nome='Teste', data_nascimento='2000-06-25',
-                                      pais='Brazil', cep=VALID_POSTAL_CODE, numero_casa='124', rua='Avenida Atlântica',
-                                      cidade='Rio de Janeiro',
-                                      estado='RJ', telefone='21567846845', email=email, senha=SENHA_PADRAO)
-    paginacadastro.botao_cadastrar.click()
+def new_user(page):
+    """Register a user with a unique email and return its credentials, without logging in."""
+    email = unique_email()
+    sign_up_page = SignUpPage(page)
+    sign_up_page.open_sign_up()
+    sign_up_page.fill_sign_up_form(first_name='Hig', last_name='Teste', birth_date='2000-06-25',
+                                      country='Brazil', postal_code=VALID_POSTAL_CODE, house_number='124', street='Avenida Atlântica',
+                                      city='Rio de Janeiro',
+                                      state='RJ', phone='21567846845', email=email, password=DEFAULT_PASSWORD)
+    sign_up_page.register_button.click()
     page.wait_for_timeout(1000)
-    return {"email": email, "senha": SENHA_PADRAO}
+    return {"email": email, "password": DEFAULT_PASSWORD}
 
 
 @pytest.fixture
-def usuario_logado(page, novo_usuario):
-    """Cadastra um usuário novo e já efetua login com as credenciais dele."""
-    paginalogin = PaginaLogin(page)
-    paginalogin.acessar_login()
-    paginalogin.preencher_login(email=novo_usuario["email"], senha=novo_usuario["senha"])
-    paginalogin.botao_login.click()
+def logged_in_user(page, new_user):
+    """Register a new user and log in with its credentials."""
+    login_page = LoginPage(page)
+    login_page.open_login()
+    login_page.fill_credentials(email=new_user["email"], password=new_user["password"])
+    login_page.login_button.click()
     page.wait_for_timeout(1000)
-    return novo_usuario
+    return new_user
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
-    resultado = yield
-    relatorio = resultado.get_result()
-    setattr(item, f"resultado_{relatorio.when}", relatorio)
+    outcome = yield
+    report = outcome.get_result()
+    setattr(item, f"outcome_{report.when}", report)
 
-    if relatorio.when == "call" and relatorio.failed and not hasattr(relatorio, "wasxfail"):
+    if report.when == "call" and report.failed and not hasattr(report, "wasxfail"):
         page = item.funcargs.get("page")
         if page:
-            PASTA_SCREENSHOTS.mkdir(parents=True, exist_ok=True)
-            arquivo = PASTA_SCREENSHOTS / f"{slugify(item.nodeid)}.png"
-            png = page.screenshot(path=arquivo, full_page=True)
-            extras = getattr(relatorio, "extras", [])
+            SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+            screenshot_path = SCREENSHOTS_DIR / f"{slugify(item.nodeid)}.png"
+            png = page.screenshot(path=screenshot_path, full_page=True)
+            extras = getattr(report, "extras", [])
             extras.append(pytest_html.extras.png(base64.b64encode(png).decode()))
-            relatorio.extras = extras
+            report.extras = extras

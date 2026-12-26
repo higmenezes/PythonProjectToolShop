@@ -1,22 +1,22 @@
 
 
-class PaginaCatalogo():
+class CatalogPage():
     def __init__(self, page):
         self.page = page
-        self.input_busca = page.locator("[data-test=\"search-query\"]")
-        self.botao_busca = page.locator("[data-test=\"search-submit\"]")
-        self.card_produto = page.locator('[data-test^="product-"]:visible .card-body')
-        self.card_preco = page.locator('[data-test^="product-"]:visible .card-footer').locator("[data-test='product-price']")
-        self.select_ordem = page.locator("[data-test=\"sort\"]")
+        self.search_input = page.locator("[data-test=\"search-query\"]")
+        self.search_button = page.locator("[data-test=\"search-submit\"]")
+        self.product_card = page.locator('[data-test^="product-"]:visible .card-body')
+        self.product_card_price = page.locator('[data-test^="product-"]:visible .card-footer').locator("[data-test='product-price']")
+        self.sort_select = page.locator("[data-test=\"sort\"]")
 
-    def acessar_home(self):
+    def open_home(self):
         self.page.goto("")
         self.page.wait_for_timeout(1000)
 
-    def buscar_produto(self, prod_search):
-        self.input_busca.fill(prod_search)
-        self.botao_busca.click()
+    def search_for(self, term):
+        self.search_input.fill(term)
+        self.search_button.click()
         self.page.wait_for_timeout(1000)
 
-    def filtrar_por_categoria(self, categ_search):
-        self.page.get_by_role("checkbox", name=categ_search).check()
+    def filter_by_category(self, category):
+        self.page.get_by_role("checkbox", name=category).check()

@@ -1,50 +1,50 @@
 
 
-class PaginaCadastro():
+class SignUpPage():
     def __init__(self, page):
         self.page = page
-        self.input_primeiro_nome = page.get_by_placeholder("First name *")
-        self.input_sobrenome = page.get_by_placeholder("Your last name *")
-        self.input_data_nascimento = page.get_by_placeholder("YYYY-MM-DD")
-        self.select_pais = page.locator('[data-test="country"]')
-        self.input_cep = page.get_by_placeholder("Your Postcode *")
-        self.input_numero_casa = page.get_by_placeholder("e.g. 42 *")
-        self.input_rua = page.get_by_placeholder("Your Street *")
-        self.input_cidade = page.get_by_placeholder("Your City *")
-        self.input_estado = page.get_by_placeholder("Your State *")
-        self.input_telefone = page.get_by_placeholder("Your phone *")
-        self.input_email = page.get_by_placeholder("Your email *")
-        self.input_senha = page.get_by_placeholder("Your password")
-        self.botao_cadastrar = page.get_by_role("button", name="Register")
-        self.alerta_erro_cadastro = page.locator('[data-test="register-error"]')
+        self.first_name_input = page.get_by_placeholder("First name *")
+        self.last_name_input = page.get_by_placeholder("Your last name *")
+        self.birth_date_input = page.get_by_placeholder("YYYY-MM-DD")
+        self.country_select = page.locator('[data-test="country"]')
+        self.postal_code_input = page.get_by_placeholder("Your Postcode *")
+        self.house_number_input = page.get_by_placeholder("e.g. 42 *")
+        self.street_input = page.get_by_placeholder("Your Street *")
+        self.city_input = page.get_by_placeholder("Your City *")
+        self.state_input = page.get_by_placeholder("Your State *")
+        self.phone_input = page.get_by_placeholder("Your phone *")
+        self.email_input = page.get_by_placeholder("Your email *")
+        self.password_input = page.get_by_placeholder("Your password")
+        self.register_button = page.get_by_role("button", name="Register")
+        self.register_error_alert = page.locator('[data-test="register-error"]')
 
-    def acessar_cadastro(self):
+    def open_sign_up(self):
         self.page.goto("/auth/register")
 
-    def preencher_cadastro(self, primeiro_nome=None, ultimo_nome=None, data_nascimento=None,
-                           pais=None, cep=None, numero_casa=None, rua=None, cidade=None, estado=None,
-                           telefone=None, email=None, senha=None):
-        if primeiro_nome:
-            self.input_primeiro_nome.fill(primeiro_nome)
-        if ultimo_nome:
-            self.input_sobrenome.fill(ultimo_nome)
-        if data_nascimento:
-            self.input_data_nascimento.fill(data_nascimento)
-        if pais:
-            self.select_pais.select_option(pais)
-        if cep:
-            self.input_cep.fill(cep)
-        if numero_casa:
-            self.input_numero_casa.fill(numero_casa)
-        if rua:
-            self.input_rua.fill(rua)
-        if cidade:
-            self.input_cidade.fill(cidade)
-        if estado:
-            self.input_estado.fill(estado)
-        if telefone:
-            self.input_telefone.fill(telefone)
+    def fill_sign_up_form(self, first_name=None, last_name=None, birth_date=None,
+                           country=None, postal_code=None, house_number=None, street=None, city=None, state=None,
+                           phone=None, email=None, password=None):
+        if first_name:
+            self.first_name_input.fill(first_name)
+        if last_name:
+            self.last_name_input.fill(last_name)
+        if birth_date:
+            self.birth_date_input.fill(birth_date)
+        if country:
+            self.country_select.select_option(country)
+        if postal_code:
+            self.postal_code_input.fill(postal_code)
+        if house_number:
+            self.house_number_input.fill(house_number)
+        if street:
+            self.street_input.fill(street)
+        if city:
+            self.city_input.fill(city)
+        if state:
+            self.state_input.fill(state)
+        if phone:
+            self.phone_input.fill(phone)
         if email:
-            self.input_email.fill(email)
-        if senha:
-            self.input_senha.fill(senha)
+            self.email_input.fill(email)
+        if password:
+            self.password_input.fill(password)
