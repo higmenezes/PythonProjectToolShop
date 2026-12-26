@@ -28,7 +28,7 @@ Catalog	5	Search with and without results, category filter, price sorting, consi
 Cart	4	Add the same product twice, update quantity, remove an item, empty cart
 Checkout	5	Complete order, empty cart, incomplete address, guest user, cart totals
 
-User stories, test cases, priorities and acceptance criteria are documented in casos-de-teste-toolshop.md (in Portuguese).
+User stories, test cases, priorities and acceptance criteria are documented in docs/test-cases-toolshop.md (in Portuguese).
 
 Project structure
 .
@@ -46,7 +46,8 @@ Project structure
 │   ├── test_carrinho.py
 │   └── test_checkout.py
 ├── conftest.py                    # Fixtures and failure hooks
-├── casos-de-teste-toolshop.md     # Test specification
+├── docs/
+│   └── test-cases-toolshop.md     # Test specification
 └── requirements.txt
 Getting started
 Prerequisites

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Playwright + pytest E2E test suite for **Toolshop** (https://practicesoftwaretesting.com), a public demo e-commerce app. There is no application source code here — this repo only contains browser automation tests that exercise the live site. The full spec (user stories, test case tables, acceptance criteria) lives in `casos-de-teste-toolshop.md`, in Portuguese.
+Playwright + pytest E2E test suite for **Toolshop** (https://practicesoftwaretesting.com), a public demo e-commerce app. There is no application source code here — this repo only contains browser automation tests that exercise the live site. The full spec (user stories, test case tables, acceptance criteria) lives in `docs/test-cases-toolshop.md`, in Portuguese.
 
 ## Commands
 
@@ -32,7 +32,7 @@ CI: `.github/workflows/testes.yml` runs the suite headless on Ubuntu on push/PR 
 
 ## Architecture
 
-**Page Object Model**, per the spec in `casos-de-teste-toolshop.md`: one class per page in `pages/`, one test module per feature in `tests/`, all naming in Portuguese (page objects, methods, variables). There is currently no shared `BasePage` — each page class is a standalone `__init__(self, page)` that stores locators as attributes.
+**Page Object Model**, per the spec in `docs/test-cases-toolshop.md`: one class per page in `pages/`, one test module per feature in `tests/`, all naming in Portuguese (page objects, methods, variables). There is currently no shared `BasePage` — each page class is a standalone `__init__(self, page)` that stores locators as attributes.
 
 - `conftest.py` — session-scoped `navegador` fixture launches one Chromium browser for the whole run; function-scoped `page` fixture creates a fresh `BrowserContext` per test (via `base_url="https://practicesoftwaretesting.com/"`) so tests don't share cookies/session state, then tears it down. `page.goto("")` / `page.goto("/auth/login")` in page objects rely on this base URL.
 - `pages/pagina_catalogo.py` — `PaginaCatalogo` is the base for catalog/search/sort locators (`acessar_home`, `buscar_produto`, `filtrar_por_categoria`).
@@ -44,7 +44,7 @@ Tests assert against literal English UI strings/messages from the live site (e.g
 
 Dynamic test data: `conftest.py` provides `novo_usuario` (registers a fresh account with a timestamp-unique email via `PaginaCadastro`, returns `{"email", "senha"}`, does not log in) and `usuario_logado` (depends on `novo_usuario`, additionally logs in via `PaginaLogin`). `test_login.py`, `test_cadastro.py` (duplicate-email case), and `test_checkout.py` all consume these instead of hardcoding `higtest22@test.com` — each test run creates its own account, per the spec's isolation goal. `gerar_email_unico(prefixo=...)` is also importable from `conftest` directly for one-off unique emails that shouldn't be registered (e.g. "email does not exist" negative tests).
 
-## Conventions from the spec (`casos-de-teste-toolshop.md`)
+## Conventions from the spec (`docs/test-cases-toolshop.md`)
 
 - New page objects/methods/tests: name everything in Portuguese, following existing files.
 - Negative-path tests (invalid email, empty fields, no results, etc.) must assert on the actual error message/behavior shown, not just rely on a timeout.
