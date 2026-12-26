@@ -1,9 +1,9 @@
-from pages.login_page import LoginPage
-from playwright.sync_api import expect
-
 import re
 
-from conftest import page, unique_email
+from playwright.sync_api import expect
+
+from conftest import unique_email
+from pages.login_page import LoginPage
 
 def test_login_with_valid_credentials(page, new_user):
     login_page = LoginPage(page)
