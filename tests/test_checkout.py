@@ -1,4 +1,4 @@
-from pages.pagina_checkout import PaginaCheckout
+from pages.checkout_page import PaginaCheckout
 from playwright.sync_api import expect
 
 

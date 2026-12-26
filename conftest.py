@@ -8,8 +8,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import pytest
 
-from pages.pagina_cadastro import PaginaCadastro
-from pages.pagina_login import PaginaLogin
+from pages.sign_up_page import PaginaCadastro
+from pages.login_page import PaginaLogin
 
 SENHA_PADRAO = "1HgJx2d45#"
 VALID_POSTAL_CODE = "20040-020"

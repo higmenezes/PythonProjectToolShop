@@ -1,4 +1,4 @@
-from pages.pagina_carrinho import PaginaCarrinho
+from pages.cart_page import PaginaCarrinho
 from playwright.sync_api import expect
 
 def test_carrinho_adicionar_carrinho(page):

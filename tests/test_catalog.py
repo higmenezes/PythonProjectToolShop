@@ -1,4 +1,4 @@
-from pages.pagina_catalogo import PaginaCatalogo
+from pages.catalog_page import PaginaCatalogo
 from playwright.sync_api import expect
 
 def test_catalogo_busca_produto_existente(page):

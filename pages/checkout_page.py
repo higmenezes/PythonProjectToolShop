@@ -1,4 +1,4 @@
-from pages.pagina_carrinho import PaginaCarrinho
+from pages.cart_page import PaginaCarrinho
 
 class PaginaCheckout(PaginaCarrinho):
     def __init__(self, page):

@@ -1,4 +1,4 @@
-from pages.pagina_login import PaginaLogin
+from pages.login_page import PaginaLogin
 from playwright.sync_api import expect
 
 from conftest import gerar_email_unico

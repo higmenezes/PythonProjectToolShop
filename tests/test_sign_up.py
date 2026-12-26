@@ -1,4 +1,4 @@
-from pages.pagina_cadastro import PaginaCadastro
+from pages.sign_up_page import PaginaCadastro
 from playwright.sync_api import expect
 from conftest import VALID_POSTAL_CODE, gerar_email_unico
 
