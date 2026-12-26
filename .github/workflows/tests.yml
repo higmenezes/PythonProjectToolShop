@@ -1,0 +1,67 @@
+name: E2E Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      markers:
+        description: "pytest marker expression, e.g. smoke or 'regression and negative' (empty runs everything)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HEADLESS: "true"
+      TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+      MARKERS: ${{ inputs.markers }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint (Ruff)
+        # TODO: remove continue-on-error once the existing code is refactored to pass Ruff.
+        continue-on-error: true
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Install Playwright browser
+        run: python -m playwright install --with-deps chromium
+
+      - name: Check site availability
+        run: |
+          curl -s -o page.html -w "HTTP %{http_code}\n" https://practicesoftwaretesting.com/
+          grep -o "<title>[^<]*</title>" page.html || true
+
+      - name: Run tests
+        run: pytest -v --junitxml=reports/junit.xml ${MARKERS:+-m "$MARKERS"}
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            reports/
+            relatorio/
+          if-no-files-found: ignore

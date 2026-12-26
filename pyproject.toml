@@ -1,0 +1,31 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".venv", ".idea"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle (PEP 8)
+    "F",        # pyflakes
+    "I",        # import sorting
+    "N",        # pep8-naming
+    "UP",       # pyupgrade
+    "B",        # bugbear
+    "SIM",      # simplifications
+    "PT",       # pytest style
+    "T20",      # no print()
+    "ERA",      # no commented-out code
+    "ANN",      # type hints
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Test functions receive fixtures; annotating every one adds noise, not safety.
+"tests/**" = ["ANN"]
+"conftest.py" = ["ANN"]
+
+[tool.ruff.lint.flake8-annotations]
+allow-star-arg-any = true
+suppress-none-returning = true
+
+[tool.ruff.format]
+quote-style = "double"

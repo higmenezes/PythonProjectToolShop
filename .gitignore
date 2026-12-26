@@ -1,5 +1,11 @@
 __pycache__/
 .pytest_cache/
+.ruff_cache/
 .venv/
+.env
+reports/
 relatorio/
+test-results/
 *.png
+
+.vscode/
